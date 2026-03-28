@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU RUỘT NON</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #a78bfa; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU RUỘT NON
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+Phần 1: Đại Cương Giải Phẫu và Liên Quan Phúc Mạc 
+Câu 1. Chiều dài trung bình của ruột non ở người trưởng thành còn sống là bao nhiêu?
+A. 1 - 2 mét
+B. 2 - 4 mét
+C. 5 - 7 mét
+D. 8 - 10 mét
+Đáp án: C
+Giải thích: Ruột non kéo dài từ lỗ môn vị đến nhú hồi tràng, với tổng chiều dài ở người trưởng thành còn sống khoảng 5 mét, có thể dao động từ 3 đến 7 mét. Các lựa chọn khác nằm ngoài khoảng giá trị này.
+Câu 2. Theo giải phẫu, hỗng tràng và hồi tràng chiếm tỉ lệ chiều dài như thế nào trong phần ruột non di động?
+A. Hỗng tràng 1/5 gần, hồi tràng 4/5 xa
+B. Hỗng tràng 2/5 gần, hồi tràng 3/5 xa
+C. Hỗng tràng 3/5 gần, hồi tràng 2/5 xa
+D. Hỗng tràng và hồi tràng có chiều dài tương đương nhau
+Đáp án: B
+Giải thích: Phần ruột non sau tá tràng được chia thành hỗng tràng và hồi tràng. Trong đó, hỗng tràng chiếm khoảng 2/5 đoạn gần và hồi tràng chiếm khoảng 3/5 đoạn xa. Không có sự phân biệt rõ ràng về mặt ranh giới nhưng có sự thay đổi hình thái dần dần.
+Câu 3. Đoạn ruột non nào sau đây nằm hoàn toàn trong phúc mạc?
+A. Phần lên của tá tràng
+B. Phần xuống của tá tràng
+C. Hỗng tràng
+D. Phần ngang của tá tràng
+Đáp án: C
+Giải thích: Hỗng tràng và hồi tràng là các đoạn ruột non di động, được treo vào thành bụng sau bởi mạc treo ruột non và được phúc mạc bao phủ gần như toàn bộ bề mặt, do đó chúng được coi là các tạng trong phúc mạc. Ngược lại, phần lớn tá tràng (ngoại trừ 2-3 cm đầu tiên của phần trên) nằm sau phúc mạc.
+Câu 4. Cấu trúc nào cho phép các quai hỗng tràng và hồi tràng di động đáng kể trong khoang bụng?
+A. Mạc nối lớn
+B. Dây chằng Treitz
+C. Mạc treo ruột non
+D. Mạc nối bé
+Đáp án: C
+Giải thích: Hỗng tràng và hồi tràng được gắn vào thành bụng sau bởi mạc treo ruột non. Cấu trúc này không chỉ chứa mạch máu, bạch huyết và thần kinh mà còn cho phép các quai ruột có độ di động cao trong ổ bụng. Mạc nối lớn chỉ che phủ phía trước, dây chằng Treitz treo góc tá-hỗng tràng, và mạc nối bé liên quan đến dạ dày và phần đầu tá tràng.
+Câu 5. Ở tư thế nằm ngửa, các quai hỗng tràng thường được tìm thấy ở vị trí nào trong ổ bụng?
+A. Vùng hạ vị và hố chậu phải
+B. Phần trên trái của khoang dưới đại tràng ngang
+C. Phía sau thận trái
+D. Trong túi cùng tử cung - trực tràng (ở nữ)
+Đáp án: B
+Giải thích: Ở tư thế nằm ngửa, các quai hỗng tràng thường chiếm phần trên trái của khoang dưới đại tràng ngang và có thể kéo dài xuống vùng rốn. Vị trí ở vùng hạ vị và hố chậu phải là đặc trưng của các quai hồi tràng.
+Câu 6. Một bệnh nhân bị tắc ruột do liệt ruột, hình ảnh X-quang bụng cho thấy sự đảo ngược vị trí của các quai ruột. Điều này có nghĩa là các quai hồi tràng có thể được tìm thấy ở đâu?
+A. Phần bụng trên, bên trái đường giữa
+B. Ngách giữa mạc treo đại tràng ngang và thận trái
+C. Phía sau cổ túi mật
+D. Phía trước động mạch chủ bụng
+Đáp án: A
+Giải thích: Bình thường, các quai hỗng tràng nằm ở phần bụng trên, bên trái đường giữa, trong khi các quai hồi tràng nằm ở phần dưới phải của bụng và chậu hông. Khi có tắc ruột do liệt ruột, sự giãn ruột có thể làm ruột quay quanh rễ mạc treo, dẫn đến sự đảo ngược phân bố này. Do đó, các quai hồi tràng có thể được tìm thấy ở vị trí điển hình của hỗng tràng.
+Câu 7. Đặc điểm nào sau đây đúng về phúc mạc che phủ hồi tràng?
+A. Phúc mạc bao phủ toàn bộ chu vi hồi tràng
+B. Mỡ mạc treo bao phủ khoảng 20% chu vi thành hồi tràng
+C. Hồi tràng là một tạng hoàn toàn sau phúc mạc
+D. Phúc mạc chỉ che phủ mặt trước của hồi tràng
+Đáp án: B
+Giải thích: Hỗng tràng và hồi tràng được phúc mạc bao phủ hầu hết bề mặt, trừ nơi mạc treo bám vào. Tại đây, mô liên kết mỡ của mạc treo tiếp giáp với thành cơ. Lượng mỡ này tăng dần về phía xa, bao phủ khoảng 20% chu vi thành của hồi tràng, nhiều hơn so với ở hỗng tràng.
+Câu 8. Phần nào của ruột non được mô tả là ngắn nhất, rộng nhất và có vị trí cố định nhất?
+A. Hỗng tràng
+B. Hồi tràng tận
+C. Tá tràng
+D. Hành tá tràng
+Đáp án: C
+Giải thích: Tá tràng, với chiều dài khoảng 20-25 cm, là phần ngắn nhất, rộng nhất của ruột non. Do phần lớn nằm sau phúc mạc và dính vào thành bụng sau, nó cũng là phần cố định nhất.
+Câu 9. "Hồi tràng tận" là thuật ngữ chỉ đoạn nào của hồi tràng?
+A. Khoảng 30 cm đoạn gần của hồi tràng
+B. Toàn bộ nửa xa của hồi tràng
+C. Khoảng 30 cm đoạn xa của hồi tràng
+D. Đoạn hồi tràng nối với manh tràng
+Đáp án: C
+Giải thích: Khoảng 30 cm đoạn xa của hồi tràng thường được gọi là hồi tràng tận. Đoạn này có một số chức năng sinh lý chuyên biệt, ví dụ như hấp thu vitamin B12 và muối mật.
+Câu 10. Cấu trúc nào thường che phủ phía trước các quai hỗng tràng và một số đoạn hồi tràng?
+A. Đại tràng ngang
+B. Mạc nối lớn
+C. Gan
+D. Dạ dày
+Đáp án: B
+Giải thích: Mạc nối lớn là một nếp phúc mạc lớn treo từ bờ cong vị lớn của dạ dày, buông xuống như một cái tạp dề ở phía trước các quai ruột non. Do đó, nó thường bao phủ phía trước hỗng tràng và hồi tràng.
+Phần 2: Tá Tràng: Giải Phẫu Phân Đoạn và Lâm Sàng 
+Bảng Tóm Tắt Liên Quan Giải Phẫu Các Phần Của Tá Tràng
+
+Phần Tá Tràng,Liên quan Trước,Liên quan Sau,Liên quan Trong (về đường giữa),Liên quan Ngoài
+Phần trên (D1),"Gan (thùy vuông), cổ túi mật","ĐM vị tá tràng, ống mật chủ, TM cửa, đầu và cổ tụy",Lỗ môn vị,-
+Phần xuống (D2),"Gan (thùy phải), cổ túi mật, đại tràng ngang, rễ mạc treo ĐT ngang","Rốn thận phải, các mạch thận phải, bờ ngoài TM chủ dưới, cơ thắt lưng lớn phải","Đầu tụy, ống mật chủ, ống tụy",Góc đại tràng phải
+Phần ngang (D3),"Rễ mạc treo ruột non, ĐM và TM mạc treo tràng trên, các quai hỗng tràng","Niệu quản phải, cơ thắt lưng phải, các mạch sinh dục phải, TM chủ dưới, ĐM chủ bụng",Đầu và mỏm móc tụy,-
+Phần lên (D4),"Mạc treo đại tràng ngang, đại tràng ngang, dạ dày","ĐM chủ bụng, thân giao cảm trái, cơ thắt lưng lớn trái, các mạch thận trái, các mạch sinh dục trái, TM mạc treo tràng dưới (sau góc tá hỗng tràng)",Bờ dưới thân tụy,"Thận trái, niệu quản trái"
+
+Câu 11. Một bệnh nhân được chẩn đoán loét hành tá tràng. Về mặt giải phẫu, hành tá tràng là đoạn nào của tá tràng?
+A. Toàn bộ phần trên của tá tràng
+B. 2-3 cm đầu tiên, di động của phần trên tá tràng
+C. Phần tá tràng có các nếp vòng rõ rệt
+D. Đoạn tá tràng nằm sau phúc mạc
+Đáp án: B
+Giải thích: Hành tá tràng là 2-3 cm đầu tiên của phần trên tá tràng. Đoạn này di động do nằm giữa mạc nối bé và mạc nối lớn, và có niêm mạc nhẵn, khác với phần còn lại của ruột non có các nếp vòng. Đây là vị trí rất thường gặp của bệnh loét.
+Câu 12. Một bệnh nhân bị loét mặt sau hành tá tràng xuyên thủng. Cấu trúc mạch máu nào có nguy cơ bị tổn thương cao nhất, gây xuất huyết nghiêm trọng?
+A. Động mạch vị phải
+B. Động mạch vị mạc nối phải
+C. Động mạch vị tá tràng
+D. Động mạch gan chung
+Đáp án: C
+Giải thích: Động mạch vị tá tràng chạy ngay sau thành sau của phần trên tá tràng (bao gồm cả hành tá tràng). Do đó, một vết loét xuyên thủng ở thành sau có nguy cơ cao làm xói mòn động mạch này, dẫn đến xuất huyết ồ ạt, đe dọa tính mạng. Các động mạch khác không có liên quan trực tiếp và sát với mặt sau hành tá tràng như động mạch vị tá tràng.
+Câu 13. Ngược lại với câu trên, nếu vết loét ở thành trước của hành tá tràng bị thủng, biến chứng có khả năng xảy ra nhất là gì?
+A. Viêm tụy cấp
+B. Rò vào túi mật
+C. Thủng vào khoang sau phúc mạc
+D. Thủng vào ổ phúc mạc (viêm phúc mạc)
+Đáp án: D
+Giải thích: Phần trên của tá tràng, đặc biệt là hành tá tràng, có mặt trước được phúc mạc che phủ hoàn toàn và nằm trong ổ phúc mạc. Do đó, một vết loét xuyên thủng ở thành trước sẽ gây thủng vào ổ phúc mạc tự do, dẫn đến viêm phúc mạc.
+Câu 14. Trong quá trình nội soi, bác sĩ quan sát thấy niêm mạc của hành tá tràng có đặc điểm gì khác biệt so với phần còn lại của tá tràng?
+A. Có rất nhiều nếp vòng cao và dày đặc
+B. Có màu đỏ sẫm hơn do nhiều mạch máu
+C. Nhẵn và dễ phình ra khi bơm hơi
+D. Có nhiều nang bạch huyết lớn
+Đáp án: C
+Giải thích: Niêm mạc của hành tá tràng nhẵn, có cùng kiểu nếp gờ như ở môn vị. Đặc điểm này, cùng với tính di động, làm cho nó dễ phình ra khi bơm hơi trong lúc nội soi. Ngược lại, từ sau hành tá tràng trở đi, niêm mạc có các nếp vòng đặc trưng không bị mất đi khi bơm hơi.
+Câu 15. "Góc tá tràng trên" là nơi chuyển tiếp giữa hai phần nào của tá tràng?
+A. Phần trên và phần xuống
+B. Phần xuống và phần ngang
+C. Phần ngang và phần lên
+D. Phần lên và hỗng tràng
+Đáp án: A
+Giải thích: Phần trên của tá tràng chạy sang phải và ra sau, sau đó gập góc xuống dưới để tạo thành góc tá tràng trên, nơi nó liên tiếp với phần xuống của tá tràng.
+Câu 16. Nhú tá lớn thường nằm ở vị trí nào của tá tràng?
+A. Thành trước phần trên
+B. Thành sau trong phần xuống
+C. Thành trên phần ngang
+D. Thành sau phần lên
+Đáp án: B
+Giải thích: Nhú tá lớn là nơi ống mật chủ và ống tụy chính đổ vào tá tràng. Nó nằm trên thành sau trong của phần xuống tá tràng, ở khoảng chỗ nối 2/3 trên và 1/3 dưới của đoạn này.
+Câu 17. Trong thủ thuật ERCP (nội soi mật tụy ngược dòng), ống soi được đưa vào để tiếp cận cấu trúc nào?
+A. Nhú tá bé
+B. Bóng gan tụy (qua nhú tá lớn)
+C. Lỗ môn vị
+D. Góc tá hỗng tràng
+Đáp án: B
+Giải thích: ERCP là một thủ thuật nhằm chẩn đoán và điều trị các bệnh lý đường mật và tụy. Ống nội soi được đưa đến phần xuống của tá tràng, sau đó một catheter nhỏ được luồn qua lỗ của nhú tá lớn vào bóng gan tụy để bơm thuốc cản quang và can thiệp vào ống mật chủ và ống tụy.
+Câu 18. Một phẫu thuật viên đang thực hiện thủ thuật Kocher để di động tá tràng. Việc bóc tách mặt trước của phần xuống tá tràng cần hết sức cẩn thận để tránh làm tổn thương cấu trúc nào được gắn vào đó?
+A. Rễ mạc treo ruột non
+B. Mạc nối lớn
+C. Rễ mạc treo đại tràng ngang
+D. Dây chằng gan-tá tràng
+Đáp án: C
+Giải thích: Rễ của mạc treo đại tràng ngang được gắn vào mặt trước của phần xuống và phần ngang tá tràng bởi mô liên kết lỏng lẻo. Phẫu thuật bóc tách ở vùng này (ví dụ thủ thuật Kocher để di động tá tràng và đầu tụy) có nguy cơ làm tổn thương tá tràng nếu không thực hiện cẩn thận.
+Câu 19. Một bệnh nhân có túi thừa bẩm sinh ở thành trước-trong của phần xuống tá tràng, và nhú tá lớn nằm trên thành trước của túi thừa này. Thủ thuật cắt cơ thắt Oddi bằng dao điện trong ERCP có nguy cơ cao gây ra biến chứng gì?
+A. Chảy máu từ động mạch vị tá tràng
+B. Thủng vào khoang sau phúc mạc
+C. Thủng vào ổ phúc mạc
+D. Viêm tụy cấp
+Đáp án: C
+Giải thích: Thành của túi thừa thường mỏng. Nếu nhú tá lớn nằm ở thành trước của túi thừa, và thành này lại hướng ra phía trước, thủ thuật cắt cơ thắt có thể dễ dàng gây thủng. Vì mặt trước của phần xuống tá tràng liên quan với ổ phúc mạc (bên dưới chỗ bám mạc treo đại tràng ngang), biến chứng có khả năng xảy ra là thủng vào ổ phúc mạc.
+Câu 20. Ống tụy phụ (ống Santorini) đổ vào tá tràng qua cấu trúc nào?
+A. Nhú tá lớn
+B. Nhú tá bé
+C. Bóng gan tụy
+D. Một lỗ riêng biệt trên phần ngang
+Đáp án: B
+Giải thích: Ống tụy phụ, khi có mặt, sẽ mở vào tá tràng qua nhú tá bé. Nhú tá bé thường nằm ở vị trí cao hơn khoảng 2 cm so với nhú tá lớn trên thành sau trong của phần xuống tá tràng.
+Câu 21. Một bệnh nhân gầy yếu, sụt cân nhanh chóng, xuất hiện triệu chứng nôn sau ăn. Chụp CT scan cho thấy phần ngang của tá tràng bị chèn ép. Cấu trúc nào có khả năng gây ra sự chèn ép này?
+A. Động mạch chủ bụng và tĩnh mạch chủ dưới
+B. Động mạch và tĩnh mạch mạc treo tràng trên và động mạch chủ bụng
+C. Gan và đầu tụy
+D. Đại tràng ngang và rễ mạc treo của nó
+Đáp án: B
+Giải thích: Đây là mô tả kinh điển của hội chứng động mạch mạc treo tràng trên. Phần ngang (phần ba) của tá tràng chạy giữa động mạch chủ bụng ở phía sau và động mạch mạc treo tràng trên ở phía trước. Ở những người gầy yếu, lớp mỡ đệm giữa các cấu trúc này bị mất đi, làm góc giữa ĐM chủ và ĐM mạc treo tràng trên hẹp lại, gây chèn ép và tắc tá tràng.
+Câu 22. Phần ngang (phần ba) của tá tràng nằm ở vị trí nào so với các mạch mạc treo tràng trên?
+A. Phía trước
+B. Phía sau
+C. Phía trên
+D. Phía dưới
+Đáp án: B
+Giải thích: Phần ngang của tá tràng đi từ phải sang trái, bắt chéo phía trước tĩnh mạch chủ dưới và động mạch chủ bụng. Quan trọng là nó nằm phía sau các mạch mạc treo tràng trên, vốn đi từ sau ra trước để đi vào rễ mạc treo ruột non.
+Câu 23. Phần nào của tá tràng nằm hoàn toàn trên rốn?
+A. Chỉ phần trên
+B. Chỉ phần trên và phần xuống
+C. Chỉ phần ngang và phần lên
+D. Toàn bộ tá tràng
+Đáp án: D
+Giải thích: Toàn bộ tá tràng, tạo thành một khung chữ C quanh đầu tụy, nằm ở tầng trên mạc treo đại tràng ngang và do đó nằm hoàn toàn trên rốn.
+Câu 24. Góc tá tràng dưới là nơi chuyển tiếp giữa hai phần nào của tá tràng?
+A. Phần trên và phần xuống
+B. Phần xuống và phần ngang
+C. Phần ngang và phần lên
+D. Phần lên và hỗng tràng
+Đáp án: B
+Giải thích: Phần xuống của tá tràng chạy dọc bên phải cột sống đến bờ dưới đốt sống thắt lưng III, sau đó gập góc sang trái để tạo thành góc tá tràng dưới và liên tiếp với phần ngang.
+Câu 25. Trong phẫu thuật, việc xác định tĩnh mạch mạc treo tràng dưới có thể dựa vào mốc giải phẫu nào sau đây?
+A. Góc tá tràng trên
+B. Nhú tá lớn
+C. Góc tá hỗng tràng
+D. Nguyên ủy động mạch mạc treo tràng trên
+Đáp án: C
+Giải thích: Thân chính của tĩnh mạch mạc treo tràng dưới thường nằm ngay sau góc tá hỗng tràng hoặc bên dưới nếp phúc mạc liền kề. Do đó, góc tá hỗng tràng là một mốc giải phẫu quan trọng và hữu ích để xác định vị trí tĩnh mạch này trong chẩn đoán hình ảnh hoặc phẫu thuật.
+Câu 26. Dây chằng Treitz (dây chằng treo tá tràng) có vai trò gì?
+A. Treo góc hồi manh tràng vào thành bụng sau
+B. Treo góc tá hỗng tràng vào phúc mạc thành sau
+C. Nối gan với tá tràng
+D. Ngăn cách phần trên và phần xuống của tá tràng
+Đáp án: B
+Giải thích: Dây chằng Treitz là một lá phúc mạc kép, treo góc tá hỗng tràng (nơi tá tràng chuyển từ sau phúc mạc thành trong phúc mạc) vào phúc mạc thành ở phía sau, gần trụ trái cơ hoành. Nó là một mốc phẫu thuật quan trọng để phân biệt giữa xuất huyết tiêu hóa trên và dưới.
+Câu 27. Cơ treo tá tràng, một cấu trúc có thể có trong dây chằng Treitz, được cấu tạo từ loại cơ nào?
+A. Chỉ có cơ trơn
+B. Chỉ có cơ vân
+C. Cả sợi cơ vân và sợi cơ trơn
+D. Mô liên kết đặc
+Đáp án: C
+Giải thích: Khi có mặt, cơ treo tá tràng chứa cả hai loại sợi cơ: các sợi cơ vân chạy từ trụ trái của cơ hoành đến mô liên kết quanh trục động mạch thân tạng, và các sợi cơ trơn chạy từ trục thân tạng đến tá tràng. Chức năng của nó chưa được biết rõ.
+Câu 28. Phần lên (phần bốn) của tá tràng liên quan phía sau bên với cấu trúc nào?
+A. Thận phải và niệu quản phải
+B. Tĩnh mạch chủ dưới
+C. Thận trái và niệu quản trái
+D. Cơ thắt lưng lớn phải
+Đáp án: C
+Giải thích: Phần lên của tá tràng chạy lên trên và sang bên trái của động mạch chủ. Ở phía sau bên của nó là thận trái và niệu quản trái.
+Câu 29. Một bệnh nhân được siêu âm nội soi để đánh giá giai đoạn một khối u ở đầu tụy. Việc quan sát các nhóm hạch bạch huyết gần phần trên tá tràng có ý nghĩa quan trọng. Các nhóm hạch này là gì?
+A. Hạch mạc treo tràng dưới
+B. Hạch cạnh động mạch chủ
+C. Hạch dây chằng gan - tá tràng và động mạch gan chung
+D. Hạch rốn lách
+Đáp án: C
+Giải thích: Các nhóm hạch bạch huyết của dây chằng gan - tá tràng và động mạch gan chung nằm rất gần với phần trên của tá tràng. Sự liên quan gần gũi này cho phép siêu âm nội soi đánh giá sự di căn của các khối u từ đường mật, dạ dày, hoặc tụy vào các hạch này, giúp xác định giai đoạn bệnh.
+Câu 30. Tá tràng tạo thành một hình chữ 'C' uốn cong quanh cấu trúc nào?
+A. Thận phải
+B. Lách
+C. Đầu và mỏm móc tụy
+D. Dạ dày
+Đáp án: C
+Giải thích: Tá tràng tạo thành một khung hình chữ 'C' đặc trưng. Phần đầu và mỏm móc của tụy nằm gọn trong khoảng lõm của chữ C này. Mối liên quan mật thiết này giải thích tại sao các bệnh lý của đầu tụy (như viêm hoặc ung thư) thường ảnh hưởng đến tá tràng và ngược lại.
+Câu 31. Phần nào của tá tràng chuyển từ vị thế sau phúc mạc sang trong phúc mạc?
+A. Phần trên tại hành tá tràng
+B. Phần xuống tại góc tá tràng dưới
+C. Phần ngang khi bắt chéo ĐM chủ
+D. Phần lên tại góc tá hỗng tràng
+Đáp án: D
+Giải thích: Phần lên của tá tràng chạy lên trên và vẫn ở sau phúc mạc. Tại góc tá hỗng tràng, nó hướng ra trước và liên tiếp với hỗng tràng, chuyển từ vị thế sau phúc mạc sang vị thế trong phúc mạc. Sự chuyển tiếp này được cố định bởi dây chằng Treitz.
+Câu 32. Liên quan gần gũi của ống mật chủ với phần trên của tá tràng cho phép thực hiện thủ thuật phẫu thuật nào khi cần thiết?
+A. Nối dạ dày - hỗng tràng
+B. Nối ống mật chủ - tá tràng
+C. Cắt bỏ túi mật
+D. Mở thông hỗng tràng
+Đáp án: B
+Giải thích: Do ống mật chủ chạy ngay sau phần trên của tá tràng, sự liên quan gần gũi này tạo điều kiện thuận lợi cho phẫu thuật nối ống mật chủ và tá tràng. Thủ thuật này được thực hiện để tạo một đường dẫn mật thay thế khi đoạn xa của ống mật chủ bị tắc nghẽn không thể giải quyết được.
+Câu 33. Một phần nhỏ của đầu tụy đôi khi có thể vùi vào thành trong của phần xuống tá tràng. Điều này có thể gây ra hình ảnh gì trên phim X-quang cản quang?
+A. Hình ảnh túi thừa
+B. Hình ảnh hẹp lòng tá tràng
+C. Hình ảnh những khuyết nhỏ
+D. Hình ảnh giãn lớn tá tràng
+Đáp án: C
+Giải thích: Khi một phần nhỏ của mô tụy bị vùi vào thành tá tràng (tụy lạc chỗ), nó có thể tạo ra một khối nhỏ dưới niêm mạc, biểu hiện trên phim chụp X-quang có thuốc cản quang như những khuyết nhỏ trên thành trong của phần xuống tá tràng.
+Câu 34. Góc tá tràng trên nằm sau cấu trúc nào?
+A. Đầu tụy
+B. Thân tụy
+C. Đuôi tụy
+D. Cổ túi mật
+Đáp án: D
+Giải thích: Phần trên tá tràng chạy ra sau và gập xuống tại góc tá tràng trên. Góc này nằm ngay phía sau cổ túi mật.
+Câu 35. Hình dạng đặc trưng của tá tràng trên phim chụp X-quang là gì?
+A. Hình chữ S
+B. Hình chữ C
+C. Hình chữ U
+D. Hình xoắn ốc
+Đáp án: B
+Giải thích: Tá tràng uốn cong quanh đầu tụy, tạo thành một cấu trúc có hình dạng giống chữ 'C' nằm ngang mức các đốt sống thắt lưng I đến III.
+Phần 3: Hỗng Tràng và Hồi Tràng: Đặc Điểm So Sánh và Bệnh Lý 
+Câu 36. So với hồi tràng, hỗng tràng có đặc điểm nào sau đây?
+A. Thành mỏng hơn và ít mạch máu hơn
+B. Đường kính nhỏ hơn
+C. Có nhiều nang bạch huyết chùm hơn
+D. Thành dày hơn và có màu đỏ hơn khi còn sống
+Đáp án: D
+Giải thích: Hỗng tràng có thành dày hơn và nguồn cung cấp máu động mạch dồi dào hơn so với hồi tràng, điều này làm cho nó có vẻ đỏ hơn khi quan sát lúc còn sống. Đặc điểm này phản ánh vai trò chính của hỗng tràng trong việc hấp thu hầu hết các chất dinh dưỡng, đòi hỏi một bề mặt lớn và nguồn máu phong phú.
+Câu 37. Các nếp vòng có đặc điểm nào nổi bật nhất ở đoạn gần hỗng tràng?
+A. Thưa và thấp
+B. Gần như không có
+C. Nhiều, cao, sâu và xếp gần nhau
+D. Chỉ xuất hiện ở bờ mạc treo
+Đáp án: C
+Giải thích: Các nếp vòng là đặc điểm nổi bật nhất của niêm mạc ruột non, và chúng phát triển mạnh nhất ở đoạn gần của hỗng tràng. Tại đây, chúng rất nhiều, cao, sâu và xếp sít nhau, tạo ra một bề mặt hấp thu khổng lồ. Chúng giảm dần về kích thước và mật độ về phía hồi tràng.
+Câu 38. Một phẫu thuật viên đang kiểm tra một quai ruột non. Đặc điểm nào sau đây giúp xác định đó là hồi tràng chứ không phải hỗng tràng?
+A. Các cung động mạch trong mạc treo đơn giản (1-2 bậc) và các mạch thẳng (vasa recta) dài.
+B. Mạc treo có ít mỡ và có các "cửa sổ" trong suốt.
+C. Thành ruột dày, đường kính lớn (khoảng 4 cm).
+D. Các cung động mạch phức tạp (3-5 bậc) và các mạch thẳng ngắn.
+Đáp án: D
+Giải thích: Mạc treo của hồi tràng có hệ thống cung động mạch phức tạp hơn nhiều so với hỗng tràng, thường có từ ba đến năm bậc cung mạch trước khi cho ra các mạch thẳng. Các mạch thẳng của hồi tràng cũng ngắn hơn so với của hỗng tràng. Đây là một đặc điểm nhận dạng quan trọng trong phẫu thuật. Các lựa chọn A, B, C đều là đặc điểm của hỗng tràng.
+Câu 39. Các nang bạch huyết chùm (mảng Peyer) tập trung nhiều và lớn nhất ở đoạn nào của ruột non?
+A. Đoạn gần hỗng tràng
+B. Đoạn xa hỗng tràng
+C. Đoạn cuối hồi tràng (hồi tràng tận)
+D. Hành tá tràng
+Đáp án: C
+Giải thích: Các nang bạch huyết chùm (mảng Peyer) là một phần quan trọng của hệ thống miễn dịch đường ruột. Chúng có số lượng nhiều nhất và kích thước lớn nhất ở đoạn cuối của hồi tràng. Vị trí chiến lược này giúp chúng "giám sát" các kháng nguyên từ lòng ruột trước khi chúng đi vào đại tràng, nơi có mật độ vi khuẩn rất cao.
+Câu 40. Ở trẻ em, sự phì đại của các nang bạch huyết chùm sau nhiễm virus có thể là nguyên nhân dẫn đến bệnh lý nào?
+A. Viêm ruột thừa
+B. Lồng ruột
+C. Tắc ruột do dính
+D. Viêm túi thừa Meckel
+Đáp án: B
+Giải thích: Khi các nang bạch huyết chùm ở hồi tràng tận bị phì đại do nhiễm virus, chúng có thể hoạt động như một "đỉnh" của khối lồng, khiến một đoạn ruột chui vào lòng của đoạn ruột kế tiếp nó, gây ra lồng ruột (thường là lồng hồi-đại tràng hoặc hồi-hồi tràng). Đây là một cấp cứu ngoại khoa thường gặp ở trẻ nhỏ.
+Câu 41. Một bệnh nhi 2 tuổi vào viện vì đi ngoài ra máu đỏ tươi, lượng nhiều, không kèm đau bụng. Bệnh sử không có gì đặc biệt. Chẩn đoán có khả năng nhất là gì?
+A. Lồng ruột
+B. Nứt kẽ hậu môn
+C. Xuất huyết do loét trong túi thừa Meckel
+D. Viêm đại tràng xuất huyết
+Đáp án: C
+Giải thích: Túi thừa Meckel là một dị tật bẩm sinh của ruột non. Nó có thể chứa niêm mạc dạ dày lạc chỗ, có khả năng tiết acid. Acid này gây loét niêm mạc hồi tràng bình thường lân cận, dẫn đến chảy máu. Biểu hiện kinh điển là đi ngoài phân máu đỏ tươi, không đau ở trẻ nhỏ. Đây là nguyên nhân gây xuất huyết tiêu hóa dưới thường gặp nhất ở lứa tuổi này.
+Câu 42. Túi thừa Meckel thường nằm ở vị trí nào?
+A. Bờ mạc treo của hỗng tràng
+B. Bờ đối mạc treo của hồi tràng tận
+C. Bờ mạc treo của hồi tràng tận
+D. Bờ đối mạc treo của hỗng tràng
+Đáp án: B
+Giải thích: Túi thừa Meckel là di tích của ống noãn hoàng, một cấu trúc nối ruột giữa với túi noãn hoàng trong thời kỳ phôi thai. Nó luôn xuất phát từ bờ đối mạc treo (bờ tự do) của hồi tràng, thường cách góc hồi-manh tràng khoảng 50-100 cm.
+Câu 43. Một bệnh nhân nam 15 tuổi được chẩn đoán viêm ruột thừa cấp nhưng trong mổ, ruột thừa bình thường. Phẫu thuật viên kiểm tra hồi tràng và phát hiện một cấu trúc bị viêm. Cấu trúc đó có khả năng nhất là gì?
+A. Túi thừa đại tràng
+B. Nang ruột đôi
+C. Túi thừa Meckel
+D. U carcinoid
+Đáp án: C
+Giải thích: Viêm túi thừa Meckel có các triệu chứng lâm sàng rất giống với viêm ruột thừa cấp (đau bụng, sốt, tăng bạch cầu). Cơn đau ban đầu cũng quy chiếu về vùng quanh rốn do cả hai đều có nguồn gốc từ ruột giữa. Do đó, trong trường hợp mổ ruột thừa mà thấy ruột thừa bình thường, việc kiểm tra hồi tràng để tìm túi thừa Meckel là bắt buộc.
+Câu 44. Tại sao cơn đau từ viêm túi thừa Meckel và giai đoạn sớm của viêm ruột thừa đều được cảm nhận ở vùng quanh rốn?
+A. Do cả hai đều được chi phối bởi thần kinh tạng lớn
+B. Do cả hai đều nằm gần rốn
+C. Do cả hai đều có nguồn gốc từ ruột giữa trong thời kỳ phôi thai
+D. Do cả hai đều gây kích thích phúc mạc thành ở vùng rốn
+Đáp án: C
+Giải thích: Cảm giác đau tạng được quy chiếu đến các vùng da tương ứng với đoạn tủy sống nhận cảm giác từ tạng đó. Cả ruột thừa và hồi tràng (nơi có túi thừa Meckel) đều phát triển từ ruột giữa của phôi. Các sợi thần kinh cảm giác đau tạng từ ruột giữa đi về đoạn tủy ngực T10, tương ứng với vùng da quanh rốn. Do đó, cơn đau ban đầu của cả hai bệnh lý này đều được cảm nhận ở vùng quanh rốn.
+Câu 45. Niêm mạc bên trong túi thừa Meckel có thể chứa các loại mô lạc chỗ nào sau đây?
+A. Chỉ có niêm mạc hồi tràng
+B. Niêm mạc hồi tràng và niêm mạc đại tràng
+C. Niêm mạc dạ dày, mô tụy, hoặc các loại biểu mô khác
+D. Chỉ có niêm mạc dạ dày
+Đáp án: C
+Giải thích: Mặc dù thành túi thừa Meckel có cấu trúc điển hình của hồi tràng, nó có thể chứa các vùng mô dị hình (lạc chỗ). Loại thường gặp nhất và quan trọng nhất về mặt lâm sàng là niêm mạc dạ dày (kiểu thân vị), nhưng cũng có thể tìm thấy mô tụy, biểu mô ruột già và các loại mô khác.
+Câu 46. Trong trường hợp bệnh nhân không thể ăn qua đường miệng và dạ dày/tá tràng không phù hợp để đặt ống nuôi ăn, thủ thuật mở thông hỗng tràng được thực hiện. Tại sao hỗng tràng lại được chọn cho thủ thuật này?
+A. Vì nó ít di động và dễ cố định vào thành bụng
+B. Vì nó có thành mỏng nhất, dễ dàng cho việc mở thông
+C. Vì nó có tính di động cao và nằm ở vị trí thuận lợi ở phần trên ổ bụng
+D. Vì nó hấp thu nước và điện giải tốt nhất
+Đáp án: C
+Giải thích: Hỗng tràng có tính di động cao do được treo bởi mạc treo dài. Điều này cho phép phẫu thuật viên dễ dàng đưa một quai hỗng tràng (thường là quai đầu tiên hoặc thứ hai) lên tiếp xúc với thành bụng trước để thực hiện thủ thuật mở thông. Vị trí ở phần trên ổ bụng cũng giúp việc tiếp cận trở nên thuận lợi.
+Câu 47. Khi đặt ống nuôi ăn qua mũi vào hỗng tràng, đầu xa của ống phải được đặt ở vị trí nào để ngăn ngừa trào ngược thức ăn vào dạ dày?
+A. Ngay tại góc tá hỗng tràng
+B. Vượt quá góc tá hỗng tràng
+C. Trong phần lên của tá tràng
+D. Trong hành tá tràng
+Đáp án: B
+Giải thích: Để đảm bảo thức ăn được đưa trực tiếp vào hỗng tràng và giảm thiểu nguy cơ trào ngược trở lại tá tràng và dạ dày (có thể gây viêm phổi hít), đầu xa của ống nuôi ăn phải được đặt vượt qua góc tá hỗng tràng. Việc này thường cần được thực hiện dưới hướng dẫn của X-quang để xác nhận vị trí chính xác.
+Câu 48. So với hỗng tràng, niêm mạc của đoạn xa hồi tràng có đặc điểm gì?
+A. Các nếp vòng rất cao và dày đặc
+B. Gần như phẳng
+C. Có màu đỏ sẫm
+D. Có các nhung mao rất dài
+Đáp án: B
+Giải thích: Các đặc điểm giúp tăng diện tích bề mặt hấp thu, như nếp vòng và nhung mao, giảm dần từ hỗng tràng đến hồi tràng. Ở đoạn xa của hồi tràng, ngay gần nhú hồi tràng, các nếp vòng gần như biến mất hoàn toàn, khiến cho niêm mạc có thể gần như phẳng.
+Câu 49. Một túi thừa Meckel được nối với thành bụng trước gần rốn bằng một dải xơ. Dải xơ này là di tích của cấu trúc nào?
+A. Động mạch rốn
+B. Tĩnh mạch rốn
+C. Ống niệu rốn
+D. Ống noãn hoàng
+Đáp án: D
+Giải thích: Dải xơ nối đỉnh của túi thừa Meckel với rốn là di tích còn lại của ống noãn hoàng không bị thoái hóa hoàn toàn. Sự tồn tại của dải xơ này có thể gây ra các biến chứng như xoắn ruột hoặc tắc ruột.
+Câu 50. Đường kính trong trung bình của hỗng tràng và hồi tràng lần lượt là bao nhiêu?
+A. Hỗng tràng 4 cm, hồi tràng 3.5 cm
+B. Hỗng tràng 2.5 cm, hồi tràng 2 cm
+C. Hỗng tràng 2 cm, hồi tràng 2.5 cm
+D. Hỗng tràng 3.5 cm, hồi tràng 4 cm
+Đáp án: B
+Giải thích: Hỗng tràng có đường kính trong trung bình là 2.5 cm, trong khi hồi tràng hẹp hơn một chút với đường kính trong trung bình là 2 cm. Đường kính ngoài tương ứng là 4 cm và 3.5 cm.
+Câu 51. Đặc điểm nào sau đây KHÔNG phải của hỗng tràng?
+A. Thành dày, màu đỏ
+B. Nếp vòng nhiều và cao
+C. Mạch thẳng dài, cung động mạch ít
+D. Nang bạch huyết chùm lớn và nhiều
+Đáp án: D
+Giải thích: Các nang bạch huyết chùm (mảng Peyer) là đặc điểm nổi bật của hồi tràng, đặc biệt là đoạn xa. Hỗng tràng có rất ít mô bạch huyết, các nang bạch huyết nếu có cũng nhỏ và thưa thớt. Các lựa chọn A, B, C đều là những đặc điểm kinh điển của hỗng tràng.
+Câu 52. Ở tư thế nằm ngửa, hồi tràng nằm chủ yếu ở các vùng nào?
+A. Thượng vị và hạ sườn trái
+B. Quanh rốn và hông trái
+C. Hạ vị và hố chậu phải
+D. Thượng vị và hạ sườn phải
+Đáp án: C
+Giải thích: Các quai hồi tràng có xu hướng nằm ở phần dưới của ổ bụng. Ở tư thế nằm ngửa, chúng thường chiếm các vùng hạ vị và hố chậu phải. Đoạn hồi tràng tận thường đi từ trong chậu hông lên để nối vào manh tràng ở hố chậu phải.
+Câu 53. Sự tồn tại của túi thừa Meckel được ghi nhận ở khoảng bao nhiêu phần trăm người trưởng thành?
+A. 1%
+B. 3%
+C. 10%
+D. 20%
+Đáp án: B
+Giải thích: Túi thừa Meckel là dị tật bẩm sinh phổ biến nhất của ống tiêu hóa, tồn tại ở khoảng 3% dân số người trưởng thành. (Lưu ý: một số tài liệu khác có thể ghi nhận tỷ lệ khoảng 2%)
+Câu 54. Đỉnh của túi thừa Meckel thường có đặc điểm gì?
+A. Luôn dính vào rốn
+B. Luôn dính vào mạc treo
+C. Thường tự do, đôi khi nối với rốn bằng dải xơ
+D. Luôn chứa niêm mạc dạ dày
+Đáp án: C
+Giải thích: Trong đa số các trường hợp, đỉnh của túi thừa Meckel tự do và không dính vào đâu cả. Tuy nhiên, trong một số ít trường hợp, nó có thể được nối với thành bụng trước gần rốn bằng một dải xơ, là di tích của ống noãn hoàng.
+Câu 55. Chiều dài trung bình của một túi thừa Meckel là bao nhiêu?
+A. 1 cm
+B. 5 cm
+C. 10 cm
+D. 15 cm
+Đáp án: B
+Giải thích: Túi thừa Meckel có chiều dài thay đổi, nhưng trung bình là khoảng 5 cm.
+Câu 57. So với hồi tràng, bờ mạc treo của hỗng tràng có đặc điểm gì?
+A. Hẹp hơn do chỉ có một lá mạch
+B. Rộng hơn do có hai lá mạch
+C. Không có sự khác biệt
+D. Chứa nhiều mỡ hơn
+Đáp án: B
+Giải thích: Các mạch thẳng (vasa recta) cấp máu cho hỗng tràng được phân bố theo kiểu luân phiên vào hai mặt của ruột, tạo thành hai lá mạch riêng biệt trong mạc treo. Điều này làm cho bờ mạc treo của hỗng tràng rộng hơn so với hồi tràng, nơi các mạch thẳng thường tạo thành một lá mạch đơn.
+Câu 58. Các nếp vòng của niêm mạc ruột non bắt đầu xuất hiện ở đâu?
+A. Ngay tại lỗ môn vị
+B. Cách lỗ môn vị 2.5 - 5 cm
+C. Tại góc tá hỗng tràng
+D. Ở đoạn giữa hỗng tràng
+Đáp án: B
+Giải thích: Các nếp vòng không có ở hành tá tràng. Chúng bắt đầu xuất hiện ở phần trên của tá tràng, cách lỗ môn vị khoảng 2.5 đến 5 cm, và trở nên rõ rệt từ sau nhú tá lớn trở đi.
+Câu 59. Chức năng chính của các nếp vòng là gì?
+A. Tiết ra enzyme tiêu hóa
+B. Hấp thu vitamin B12
+C. Làm chậm sự di chuyển của dưỡng chấp và tăng bề mặt hấp thu
+D. Đẩy dưỡng chấp di chuyển nhanh hơn
+Đáp án: C
+Giải thích: Các nếp vòng có hai chức năng chính: chúng hoạt động như những gờ giảm tốc, làm chậm dòng chảy của dưỡng chấp, giúp có thêm thời gian cho quá trình tiêu hóa và hấp thu; đồng thời chúng làm tăng đáng kể diện tích bề mặt của niêm mạc ruột.
+Câu 60. Tình trạng nào sau đây KHÔNG phải là biến chứng của túi thừa Meckel?
+A. Xuất huyết tiêu hóa
+B. Viêm túi thừa
+C. Tắc ruột
+D. Hội chứng động mạch mạc treo tràng trên
+Đáp án: D
+Giải thích: Các biến chứng phổ biến của túi thừa Meckel bao gồm xuất huyết (do loét từ niêm mạc dạ dày lạc chỗ), viêm túi thừa (giống viêm ruột thừa), và tắc ruột (do lồng ruột, xoắn ruột quanh dải xơ). Hội chứng động mạch mạc treo tràng trên là một tình trạng riêng biệt liên quan đến sự chèn ép của tá tràng, không phải là biến chứng của túi thừa Meckel.
+Phần 4: Cấu Tạo Vi Thể và Hình Thể Trong 
+Câu 61. Ruột non có mấy lớp mô chính từ trong ra ngoài?
+A. 3 lớp: Niêm mạc, Lớp cơ, Lớp thanh mạc
+B. 4 lớp: Niêm mạc, Lớp dưới niêm mạc, Lớp cơ, Lớp thanh mạc
+C. 5 lớp: Biểu mô, Lớp đệm, Lớp cơ niêm, Lớp dưới niêm mạc, Lớp cơ
+D. 2 lớp: Lớp trong và Lớp ngoài
+Đáp án: B
+Giải thích: Giống như cấu tạo chung của ống tiêu hóa, thành ruột non (hỗng-hồi tràng) được cấu tạo bởi 4 lớp mô chính theo thứ tự từ lòng ruột ra ngoài là: Niêm mạc, lớp dưới niêm mạc, lớp cơ, và lớp thanh mạc.
+Câu 62. Đặc điểm nào sau đây về các nếp vòng là đúng?
+A. Chúng là những nếp gấp tạm thời của lớp niêm mạc, sẽ biến mất khi ruột căng ra.
+B. Chúng là những nếp gấp vĩnh viễn của lớp niêm mạc và lớp dưới niêm mạc.
+C. Chúng có nhiều nhất ở đoạn cuối hồi tràng.
+D. Chúng chạy dọc theo trục của ruột.
+Đáp án: B
+Giải thích: Không giống như các nếp gấp của dạ dày, các nếp vòng của ruột non là những cấu trúc vĩnh viễn. Chúng được tạo thành bởi sự đội lên của cả lớp niêm mạc và lớp dưới niêm mạc, và không bị mất đi ngay cả khi ruột căng giãn tối đa. Chúng nằm ngang hoặc hơi xiên so với trục dài của ruột.
+Câu 63. Các nhung mao ruột có chức năng chính là gì?
+A. Co bóp để đẩy thức ăn
+B. Tăng diện tích bề mặt hấp thu
+C. Tiết chất nhầy
+D. Chứa các mạch bạch huyết lớn
+Đáp án: B
+Giải thích: Các nhung mao là những mỏm nhô cao trên bề mặt niêm mạc, có hình dạng như ngón tay. Chức năng chính của chúng là làm tăng diện tích bề mặt của lòng ruột lên nhiều lần (khoảng tám lần), tạo điều kiện tối ưu cho việc hấp thu các chất dinh dưỡng.
+Câu 64. So sánh sự phân bố của nhung mao ở các đoạn ruột non, nhận định nào đúng?
+A. Nhung mao lớn và nhiều ở tá tràng và hỗng tràng, nhỏ và ít hơn ở hồi tràng.
+B. Nhung mao lớn và nhiều ở hồi tràng, nhỏ và ít hơn ở hỗng tràng.
+C. Nhung mao có kích thước và số lượng đồng đều ở tất cả các đoạn.
+D. Nhung mao chỉ có ở hỗng tràng.
+Đáp án: A
+Giải thích: Sự phân bố của nhung mao phản ánh chức năng hấp thu của từng đoạn ruột. Chúng lớn nhất và nhiều nhất ở tá tràng và hỗng tràng, nơi diễn ra phần lớn quá trình hấp thu. Càng đi về phía hồi tràng, chúng càng trở nên nhỏ hơn, ngắn hơn và thưa hơn.
+Câu 65. Lớp dưới niêm mạc của hồi tràng chứa nhiều cấu trúc nào?
+A. Các tuyến Brunner
+B. Các nang bạch huyết chùm (mảng Peyer)
+C. Các nếp vòng rất cao
+D. Các tế bào Paneth
+Đáp án: B
+Giải thích: Lớp dưới niêm mạc là nơi chứa các tập hợp mô bạch huyết. Ở hồi tràng, các nang bạch huyết chùm (mảng Peyer) rất phát triển và là một đặc điểm nhận dạng quan trọng của đoạn ruột này. Các tuyến Brunner (tuyến dưới niêm mạc) thì đặc trưng cho tá tràng.
+Câu 66. Các tuyến ruột (tuyến Lieberkühn) nằm ở đâu?
+A. Trên đỉnh của các nhung mao
+B. Giữa các đáy của nhung mao
+C. Trong lớp cơ vòng
+D. Trong lớp thanh mạc
+Đáp án: B
+Giải thích: Các tuyến ruột là những tuyến hình ống đơn, ăn sâu vào lớp đệm của niêm mạc. Miệng của các tuyến này mở ra ở khoảng không gian giữa các đáy của các nhung mao.
+Câu 67. Cấu trúc nào làm cho bề mặt niêm mạc ruột non có kết cấu "mềm như nhung"?
+A. Các nếp vòng
+B. Các nang bạch huyết
+C. Các nhung mao ruột
+D. Lớp chất nhầy
+Đáp án: C
+Giải thích: Sự hiện diện của hàng triệu nhung mao nhỏ li ti, dày đặc trên toàn bộ bề mặt niêm mạc ruột non tạo cho nó một vẻ ngoài đặc trưng, được mô tả là có kết cấu mềm như nhung.
+Câu 68. Hầu hết các nếp vòng kéo dài bao nhiêu quanh chu vi lòng ruột?
+A. Toàn bộ chu vi (vòng tròn hoàn chỉnh)
+B. Một nửa hoặc hai phần ba chu vi
+C. Một phần tư chu vi
+D. Ít hơn một phần tư chu vi
+Đáp án: B
+Giải thích: Hầu hết các nếp vòng có hình lưỡi liềm, kéo dài khoảng một nửa đến hai phần ba chu vi của lòng ruột. Một số ít có thể là vòng tròn hoàn chỉnh, hoặc chẽ đôi và nối với các nếp liền kề.
+Câu 69. Sự sắp xếp giảm dần của các nếp vòng từ hỗng tràng đến hồi tràng có ý nghĩa chức năng gì?
+A. Phản ánh sự giảm dần của chức năng hấp thu dinh dưỡng chính.
+B. Phản ánh sự tăng dần của chức năng miễn dịch.
+C. Để tạo thêm không gian cho các nang bạch huyết ở hồi tràng.
+D. A và C đều đúng.
+Đáp án: A
+Giải thích: Hỗng tràng là nơi hấp thu chính của hầu hết carbohydrate, protein và lipid. Do đó, nó cần một diện tích bề mặt tối đa, được tạo ra bởi các nếp vòng cao và dày đặc. Càng về phía hồi tràng, lượng chất dinh dưỡng cần hấp thu càng ít đi, vai trò chính chuyển sang hấp thu vitamin B12, muối mật và chức năng miễn dịch. Do đó, các cấu trúc tăng diện tích bề mặt như nếp vòng cũng giảm dần tương ứng.
+Câu 70. Chiều sâu rộng nhất của các nếp vòng lớn có thể đạt tới bao nhiêu?
+A. 2 mm
+B. 4 mm
+C. 8 mm
+D. 12 mm
+Đáp án: C
+Giải thích: Các nếp vòng lớn nhất có thể có chiều sâu (độ cao) lên tới 8 mm, nhưng hầu hết đều nhỏ hơn mức này.
+Phần 5: Cấp Máu và Dẫn Lưu 
+Câu 71. Tá tràng nhận máu từ hai nguồn động mạch chính là các nhánh của:
+A. Động mạch lách và động mạch mạc treo tràng trên
+B. Động mạch thân tạng và động mạch mạc treo tràng trên
+C. Động mạch gan chung và động mạch thận phải
+D. Động mạch vị trái và động mạch vị phải
+Đáp án: B
+Giải thích: Tá tràng có nguồn cấp máu kép độc đáo, phản ánh nguồn gốc phôi thai từ cả ruột trước và ruột giữa. Nó nhận máu từ động mạch tá tụy trên (nhánh của động mạch vị tá tràng, từ động mạch gan chung, từ động mạch thân tạng) và động mạch tá tụy dưới (nhánh của động mạch mạc treo tràng trên). Hai hệ thống này nối với nhau tạo thành các cung mạch quanh đầu tụy.
+Câu 72. Động mạch tá tụy trên trước và sau là nhánh của động mạch nào?
+A. Động mạch vị tá tràng
+B. Động mạch mạc treo tràng trên
+C. Động mạch gan riêng
+D. Động mạch lách
+Đáp án: A
+Giải thích: Động mạch vị tá tràng, sau khi đi xuống sau phần trên tá tràng, sẽ chia thành các nhánh, trong đó có động mạch tá tụy trên trước và động mạch tá tụy sau trên, cấp máu cho phần trên của tá tràng và đầu tụy.
+Câu 73. Một bệnh nhân bị hẹp nặng cả động mạch thân tạng và động mạch mạc treo tràng trên. Vùng nào của ống tiêu hóa có nguy cơ bị thiếu máu cục bộ cao nhất?
+A. Dạ dày
+B. Khung tá tràng - đầu tụy
+C. Đại tràng góc lách
+D. Trực tràng
+Đáp án: B
+Giải thích: Khung tá tràng - đầu tụy là vùng nối giữa khu vực cấp máu của động mạch thân tạng (ruột trước) và động mạch mạc treo tràng trên (ruột giữa). Mặc dù sự nối thông này thường rất tốt, nhưng trong các trường hợp giảm tưới máu toàn thân hoặc hẹp cả hai động mạch chính, vùng này có thể trở thành một "vùng giới hạn" và dễ bị thiếu máu cục bộ.
+Câu 74. Các tĩnh mạch của tá tràng cuối cùng đổ về đâu?
+A. Tĩnh mạch chủ dưới
+B. Tĩnh mạch thận trái
+C. Tĩnh mạch cửa
+D. Tĩnh mạch lách
+Đáp án: C
+Giải thích: Tương tự như các phần khác của ống tiêu hóa (từ dạ dày đến trực tràng trên), máu tĩnh mạch từ tá tràng, sau khi đi qua các tĩnh mạch tá tụy, cuối cùng sẽ được dẫn lưu về tĩnh mạch cửa để đi đến gan xử lý trước khi trở về tuần hoàn chung.
+Câu 75. Động mạch tá tụy dưới thường tách ra từ động mạch nào?
+A. Động mạch thân tạng
+B. Động mạch hồi đại tràng
+C. Động mạch mạc treo tràng trên
+D. Động mạch đại tràng giữa
+Đáp án: C
+Giải thích: Động mạch tá tụy dưới, cấp máu cho phần dưới của tá tràng và đầu tụy, thường là nhánh đầu tiên tách ra từ động mạch mạc treo tràng trên hoặc từ nhánh hỗng tràng thứ nhất của nó.
+Câu 76. Một bệnh nhân lớn tuổi có tiền sử rung nhĩ nhập viện vì đau bụng dữ dội, đột ngột. Chẩn đoán nghi ngờ là nhồi máu mạc treo cấp do tắc động mạch mạc treo tràng trên. Tình trạng này sẽ gây thiếu máu cho tất cả các đoạn ruột sau, NGOẠI TRỪ:
+A. Hỗng tràng
+B. Hồi tràng
+C. Manh tràng
+D. Phần lớn tá tràng
+Đáp án: D
+Giải thích: Động mạch mạc treo tràng trên cấp máu cho toàn bộ ruột non (trừ phần lớn tá tràng), manh tràng, ruột thừa, đại tràng lên và 2/3 phải đại tràng ngang. Tá tràng, nhờ có nguồn cấp máu kép từ cả động mạch thân tạng, sẽ ít bị ảnh hưởng hơn khi chỉ có tắc động mạch mạc treo tràng trên.
+Câu 77. "Động mạch thẳng" (vasa recta) cấp máu cho hỗng-hồi tràng là các nhánh tách ra từ đâu?
+A. Trực tiếp từ động mạch mạc treo tràng trên
+B. Từ cung động mạch bậc cuối cùng (động mạch bờ)
+C. Từ mạng lưới động mạch nội thành
+D. Từ động mạch hồi đại tràng
+Đáp án: B
+Giải thích: Các nhánh hỗng tràng và hồi tràng từ động mạch mạc treo tràng trên không đi thẳng đến ruột mà nối với nhau tạo thành các cung động mạch nhiều bậc. Từ cung động mạch nằm gần ruột nhất (cung bậc cuối cùng, hay động mạch bờ), các nhánh nhỏ gọi là động mạch thẳng mới tách ra và đi thẳng đến thành ruột.
+Câu 78. Tại sao việc thắt một vài động mạch thẳng có thể gây thiếu máu đoạn ruột cục bộ?
+A. Vì các động mạch thẳng không có nhánh nối với nhau
+B. Vì sự tiếp nối giữa các nhánh tận gần thành ruột rất ít
+C. Vì các động mạch thẳng rất dài
+D. Vì chúng không xuyên qua lớp cơ
+Đáp án: B
+Giải thích: Mặc dù có một mạng lưới nối thông phong phú trong mạc treo (các cung động mạch), nhưng sự tiếp nối giữa các nhánh tận của các động mạch thẳng ở gần và trong thành ruột lại rất nghèo nàn. Điều này có nghĩa là mỗi động mạch thẳng chịu trách nhiệm cấp máu cho một đoạn ruột nhỏ. Do đó, tắc nghẽn hoặc cắt đứt một vài động mạch thẳng có thể dẫn đến hoại tử một đoạn ruột tương ứng.
+Câu 79. So sánh hệ thống cung động mạch của hỗng tràng và hồi tràng, nhận định nào đúng?
+A. Hỗng tràng có nhiều bậc cung động mạch hơn và mạch thẳng ngắn hơn.
+B. Hồi tràng có ít bậc cung động mạch hơn và mạch thẳng dài hơn.
+C. Hỗng tràng có ít bậc cung (1-2), mạch thẳng dài; Hồi tràng có nhiều bậc cung (3-5), mạch thẳng ngắn.
+D. Không có sự khác biệt rõ rệt.
+Đáp án: C
+Giải thích: Đây là một đặc điểm giải phẫu quan trọng để phân biệt hai đoạn ruột. Mạc treo của hỗng tràng có các cung động mạch đơn giản (thường chỉ một hoặc hai bậc) và cho ra các động mạch thẳng dài, song song. Ngược lại, mạc treo của hồi tràng dài và nhiều mỡ hơn, có hệ thống cung động mạch phức tạp (ba, bốn, hoặc năm bậc) và cho ra các động mạch thẳng ngắn hơn.
+Câu 80. Nguồn cấp máu cho quai hồi tràng cuối cùng (hồi tràng tận) có đặc điểm gì?
+A. Rất phong phú do nhận nhánh từ cả ĐM mạc treo tràng trên và dưới
+B. Bị hạn chế và nhận máu từ nhánh hồi tràng của ĐM hồi đại tràng và nhánh hồi tràng cuối cùng của ĐM mạc treo tràng trên
+C. Chỉ nhận máu từ động mạch mạc treo tràng trên
+D. Chỉ nhận máu từ động mạch hồi đại tràng
+Đáp án: B
+Giải thích: Nguồn cấp máu cho quai cuối cùng của hồi tràng tận được xem là tương đối hạn chế. Nó được cấp máu bởi sự tiếp nối giữa nhánh hồi tràng của động mạch hồi đại tràng (một nhánh của ĐM mạc treo tràng trên) và nhánh hồi tràng cuối cùng của thân chính ĐM mạc treo tràng trên. Vùng này đôi khi được gọi là "cung mạch không liên tục của Treves" và có thể dễ bị thiếu máu.
+Câu 81. Các tĩnh mạch hỗng tràng và hồi tràng hợp lại để đổ vào tĩnh mạch nào?
+A. Tĩnh mạch cửa
+B. Tĩnh mạch mạc treo tràng trên
+C. Tĩnh mạch mạc treo tràng dưới
+D. Tĩnh mạch lách
+Đáp án: B
+Giải thích: Các tĩnh mạch đi kèm các động mạch hỗng tràng và hồi tràng sẽ hợp nhất lại để tạo thành tĩnh mạch mạc treo tràng trên. Tĩnh mạch này sau đó sẽ hợp với tĩnh mạch lách để tạo thành tĩnh mạch cửa.
+Câu 82. Các mạch bạch huyết trong niêm mạc và áo cơ của ruột non được gọi là gì?
+A. Bể dưỡng chấp
+B. Ống ngực
+C. Ống dưỡng chấp 
+D. Hạch mạc treo
+Đáp án: C
+Giải thích: Các mạch bạch huyết khởi đầu trong các nhung mao của ruột non được gọi là các ống dưỡng chấp. Tên gọi này xuất phát từ việc chúng hấp thu các chất béo đã được tiêu hóa (dưỡng chấp), tạo ra một dịch màu trắng sữa sau bữa ăn.
+Câu 83. Dịch bạch huyết từ hỗng tràng và hồi tràng cuối cùng đổ về đâu trước khi vào ống ngực?
+A. Các hạch bạch huyết cạnh ruột
+B. Các hạch bạch huyết giữa mạc treo
+C. Các hạch mạc treo tràng trên
+D. Các hạch thân tạng
+Đáp án: C
+Giải thích: Bạch huyết từ ruột non đi qua một loạt các nhóm hạch được sắp xếp theo các cung mạch trong mạc treo (hạch cạnh ruột, hạch giữa mạc treo). Cuối cùng, tất cả đều đổ về nhóm hạch trung tâm nằm quanh nguyên ủy của động mạch mạc treo tràng trên (hạch mạc treo tràng trên) trước khi đi vào bể dưỡng chấp và ống ngực.
+Câu 84. Trong phẫu thuật ung thư ruột non, tại sao việc cắt bỏ triệt để các hạch bạch huyết lại khó thực hiện?
+A. Vì các hạch nằm quá sâu trong khoang sau phúc mạc
+B. Vì các hạch đi kèm với các mạch máu quan trọng cần được bảo tồn
+C. Vì các hạch quá nhỏ và không thể nhìn thấy
+D. Vì không có hệ thống hạch bạch huyết rõ ràng
+Đáp án: B
+Giải thích: Các hạch bạch huyết của ruột non đi theo và bao quanh các mạch máu (động mạch và tĩnh mạch mạc treo tràng trên và các nhánh của chúng). Việc cắt bỏ triệt để các hạch này để điều trị ung thư đòi hỏi phải cắt bỏ cả các mạch máu tương ứng, điều này có thể làm tổn thương nguồn cấp máu cho đoạn ruột lành cần được bảo tồn. Do đó, đây là một thách thức phẫu thuật.
+Câu 85. Bạch huyết từ tá tràng chủ yếu đổ về các nhóm hạch nào?
+A. Chỉ có hạch mạc treo tràng trên
+B. Hạch trước và sau tụy, sau đó đến hạch trên môn vị, dưới môn vị, gan và mạc treo tràng trên
+C. Chỉ có hạch thân tạng
+D. Hạch cạnh động mạch chủ và hạch chậu
+Đáp án: B
+Giải thích: Do vị trí và nguồn cấp máu phức tạp, hệ thống bạch huyết của tá tràng cũng đa dạng. Nó chủ yếu đổ về các hạch nằm ở rãnh giữa tá tràng và đầu tụy (hạch trước và sau tụy), sau đó từ đây có thể đi đến nhiều nhóm hạch khác nhau như hạch trên/dưới môn vị, hạch quanh động mạch gan, và hạch mạc treo tràng trên.
+Câu 86. Động mạch vị mạc nối phải là nhánh tận của động mạch nào?
+A. Động mạch gan chung
+B. Động mạch vị tá tràng
+C. Động mạch lách
+D. Động mạch mạc treo tràng trên
+Đáp án: B
+Giải thích: Tại bờ dưới của phần trên tá tràng, động mạch vị tá tràng chia thành hai nhánh tận: động mạch vị mạc nối phải (đi dọc bờ cong lớn dạ dày) và động mạch tá tụy trên trước.
+Câu 87. Tĩnh mạch tá tụy dưới thường đổ vào đâu?
+A. Tĩnh mạch cửa
+B. Tĩnh mạch lách
+C. Tĩnh mạch mạc treo tràng trên
+D. Tĩnh mạch thận trái
+Đáp án: C
+Giải thích: Tĩnh mạch tá tụy dưới, đi kèm với động mạch cùng tên, thường đổ vào tĩnh mạch mạc treo tràng trên. Đôi khi nó có thể đổ vào tĩnh mạch vị mạc nối phải.
+Câu 88. Nhánh hồi tràng của động mạch hồi đại tràng nối với nhánh nào để cấp máu cho hồi tràng tận?
+A. Nhánh hỗng tràng đầu tiên của ĐM mạc treo tràng trên
+B. Nhánh hồi tràng cuối cùng của ĐM mạc treo tràng trên
+C. Nhánh đại tràng phải
+D. Nhánh đại tràng giữa
+Đáp án: B
+Giải thích: Vùng hồi tràng tận nhận máu từ sự nối thông giữa nhánh hồi tràng của động mạch hồi đại tràng và nhánh hồi tràng cuối cùng của động mạch mạc treo tràng trên. Đây là một vòng nối quan trọng ở góc hồi-manh tràng.
+Câu 89. Phần lên của tá tràng nhận được sự cấp máu từ hai nguồn nào?
+A. Động mạch thân tạng và động mạch thận trái
+B. Động mạch mạc treo tràng trên và động mạch thân tạng
+C. Động mạch mạc treo tràng trên và động mạch mạc treo tràng dưới
+D. Động mạch lách và động mạch thận trái
+Đáp án: B
+Giải thích: Phần lên của tá tràng nhận máu từ các nhánh của động mạch tá tụy dưới (từ ĐM mạc treo tràng trên) và các nhánh từ động mạch hỗng tràng đầu tiên (cũng từ ĐM mạc treo tràng trên). Nó cũng có thể nhận các nhánh nối từ hệ thống động mạch tá tụy trên (từ ĐM thân tạng). Sự cấp máu từ hai nguồn lớn này giúp nó ít bị thiếu máu cục bộ.
+Câu 90. Mạng lưới động mạch nội thành và dưới niêm mạc của ruột non có đặc điểm gì?
+A. Rất phong phú và có nhiều vòng nối lớn
+B. Không có kích thước lớn, dòng chảy dọc theo ruột bị giới hạn
+C. Chỉ cấp máu cho lớp cơ
+D. Chỉ cấp máu cho lớp niêm mạc
+Đáp án: B
+Giải thích: Mặc dù các cung mạch trong mạc treo có nhiều vòng nối, nhưng mạng lưới động mạch bên trong thành ruột (nội thành và dưới niêm mạc) lại không có các vòng nối kích thước lớn. Điều này có nghĩa là dòng chảy dọc theo chiều dài của thành ruột bị giới hạn trong vài centimet. Đây là lý do tại sao tắc một vài mạch thẳng có thể gây thiếu máu cục bộ.
+Phần 6: Chi Phối Thần Kinh 
+Câu 91. Một bệnh nhân sau phẫu thuật ổ bụng lớn bị chướng bụng, không trung tiện được, chẩn đoán là liệt ruột cơ năng. Tình trạng này là do sự hoạt động quá mức của hệ thần kinh nào?
+A. Hệ đối giao cảm
+B. Hệ giao cảm
+C. Hệ thần kinh thân thể
+D. Hệ thần kinh ruột
+Đáp án: B
+Giải thích: Hệ thần kinh giao cảm có tác dụng ức chế nhu động và sự bài tiết của ruột non. Trong các tình huống stress như phẫu thuật lớn, chấn thương hoặc nhiễm trùng, hoạt động của hệ giao cảm tăng mạnh. Sự tăng cường ức chế này dẫn đến tình trạng liệt ruột cơ năng, mặc dù không có tắc nghẽn cơ học.
+Câu 92. Các sợi giao cảm trước hạch chi phối cho hỗng tràng và hồi tràng xuất phát từ đâu và synap ở đâu?
+A. Xuất phát từ tủy thắt lưng, synap ở hạch mạc treo tràng dưới
+B. Xuất phát từ thần kinh X, synap ở đám rối trong thành ruột
+C. Xuất phát từ tủy ngực (thần kinh tạng), synap ở hạch mạc treo tràng trên
+D. Xuất phát từ tủy cùng, synap ở hạch hạ vị
+Đáp án: C
+Giải thích: Các sợi giao cảm trước hạch cho ruột giữa (bao gồm hỗng và hồi tràng) bắt nguồn từ các nơron trong cột chất xám trung gian bên của tủy sống ngực. Các sợi này đi trong các thần kinh tạng lớn và nhỏ đến hạch mạc treo tràng trên và synap tại đây. Các sợi sau hạch sau đó đi theo các động mạch đến ruột.
+Câu 93. Tác dụng của thần kinh giao cảm lên ruột non là gì?
+A. Tăng co bóp và tăng tiết dịch
+B. Giảm co bóp (ức chế cơ) và co mạch
+C. Giãn mạch và tăng tiết dịch
+D. Không có tác dụng lên mạch máu
+Đáp án: B
+Giải thích: Thần kinh giao cảm có hai tác dụng chính lên ruột non: gây co các mạch máu (co mạch), làm giảm lưu lượng máu đến ruột, và ức chế hoạt động của lớp cơ trơn trong thành ruột, làm giảm hoặc ngừng nhu động.
+Câu 94. Các sợi đối giao cảm chi phối cho toàn bộ ruột non có nguồn gốc từ đâu?
+A. Thần kinh hoành
+B. Các thần kinh tạng chậu
+C. Thần kinh lang thang (Thần kinh X)
+D. Thân giao cảm ngực
+Đáp án: C
+Giải thích: Hệ đối giao cảm chi phối cho ống tiêu hóa đến góc đại tràng trái (bao gồm toàn bộ ruột non) có nguồn gốc từ thần kinh lang thang (thần kinh X), cụ thể là từ thân X sau đi vào đám rối tạng.
+Câu 95. Các sợi đối giao cảm trước hạch synap ở đâu?
+A. Hạch thân tạng
+B. Hạch mạc treo tràng trên
+C. Các hạch cạnh cột sống
+D. Các đám rối thần kinh trong thành ruột (đám rối Auerbach và Meissner)
+Đáp án: D
+Giải thích: Một đặc điểm của hệ đối giao cảm là các sợi trước hạch rất dài, chúng đi từ thần kinh X đến tận cơ quan đích. Chúng chỉ synap với các nơron sau hạch nằm ngay trong thành của ruột non, tại các đám rối thần kinh nội tại (đám rối cơ ruột của Auerbach và đám rối dưới niêm mạc của Meissner).
+Câu 96. Tác dụng của thần kinh đối giao cảm lên ruột non là gì?
+A. Ức chế nhu động và giảm tiết
+B. Co mạch
+C. Vận động cơ (tăng nhu động) và vận tiết tuyến niêm mạc
+D. Chỉ có tác dụng cảm giác đau
+Đáp án: C
+Giải thích: Ngược lại với hệ giao cảm, hệ đối giao cảm có tác dụng "nghỉ ngơi và tiêu hóa". Nó kích thích hoạt động của cơ trơn trong thành ruột, làm tăng nhu động để đẩy thức ăn đi, và kích thích các tuyến niêm mạc bài tiết dịch tiêu hóa.
+Câu 97. Các sợi thần kinh sau hạch của hệ giao cảm đi đến hỗng tràng và hồi tràng bằng cách nào?
+A. Đi độc lập trong khoang sau phúc mạc
+B. Đi theo các nhánh của động mạch mạc treo tràng trên
+C. Đi cùng với thần kinh lang thang
+D. Đi trong mạc nối lớn
+Đáp án: B
+Giải thích: Sau khi synap ở hạch mạc treo tràng trên, các sợi giao cảm sau hạch tạo thành một đám rối quanh động mạch mạc treo tràng trên. Từ đó, chúng đi theo các nhánh động mạch này vào trong mạc treo và phân bố đến các đoạn hỗng tràng và hồi tràng tương ứng. Đây là một nguyên tắc chung: thần kinh tự chủ thường đi theo các mạch máu để đến cơ quan đích.
+Câu 98. Hệ thần kinh nào chịu trách nhiệm cho cảm giác đau tạng (ví dụ: đau do căng chướng ruột)?
+A. Các sợi đi theo hệ đối giao cảm
+B. Các sợi đi theo hệ giao cảm
+C. Thần kinh hoành
+D. Thần kinh gian sườn
+Đáp án: B
+Giải thích: Các sợi thần kinh dẫn truyền cảm giác đau từ các tạng trong ổ bụng (đau do căng, thiếu máu, co thắt) đi ngược chiều theo đường đi của các sợi giao cảm để về tủy sống.
+Câu 99. Đối với tá tràng, các sợi giao cảm trước hạch synap chủ yếu ở đâu?
+A. Hạch mạc treo tràng trên
+B. Hạch mạc treo tràng dưới
+C. Hạch thân tạng
+D. Hạch chủ - thận
+Đáp án: C
+Giải thích: Do tá tràng có nguồn gốc phôi thai chủ yếu từ ruột trước và được cấp máu bởi động mạch thân tạng, chi phối giao cảm của nó cũng đi theo con đường này. Các sợi giao cảm trước hạch từ thần kinh tạng sẽ đến synap tại hạch thân tạng.
+Câu 100. Một loại thuốc có tác dụng hủy đối giao cảm sẽ có tác dụng phụ nào lên ruột non?
+A. Tăng nhu động, gây tiêu chảy
+B. Giảm nhu động, gây táo bón hoặc liệt ruột
+C. Tăng tiết dịch ruột
+D. Co thắt các cơ thắt
+Đáp án: B
+Giải thích: Thuốc hủy đối giao cảm sẽ chặn tác dụng kích thích của thần kinh lang thang lên ruột non. Vì thần kinh đối giao cảm có chức năng tăng cường nhu động và bài tiết, việc chặn nó sẽ dẫn đến giảm nhu động ruột, làm chậm quá trình vận chuyển thức ăn và có thể gây ra táo bón hoặc làm nặng thêm tình trạng liệt ruột.
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let questionCounter = 1;
+            let skipMode = false; 
+
+            lines.forEach(line => {
+                if (line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng)/i)) return;
+
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-D])/i);
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)(?:[\.\:]\s*(.*))?/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = isQuestionHeader[2] || '';
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    else if (!line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng)/i)) {
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(90 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60); 
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => {
+                if (appState === 'quiz') setIsPaused(!isPaused);
+            };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => {
+                return questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+            };
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                
+                if (percent >= 0.9) {
+                    return { 
+                        title: "Hấp Thu Tuyệt Đối!", 
+                        text: "Xuất sắc! Kiến thức giải phẫu ruột non của bạn vô cùng vững chắc. Hệ thống mạc treo hay túi thừa Meckel cũng không làm khó được bạn!", 
+                        icon: "fa-infinity", 
+                        color: "text-yellow-600 bg-yellow-50 border-yellow-200" 
+                    };
+                } else if (percent >= 0.7) {
+                    return { 
+                        title: "Nhu Động Khỏe Mạnh!", 
+                        text: "Bạn đã làm rất tốt! Chỉ cần ôn lại một chút về các tĩnh mạch và cung động mạch là bạn sẽ làm chủ hoàn toàn chủ đề này.", 
+                        icon: "fa-stethoscope", 
+                        color: "text-violet-500 bg-violet-50 border-violet-200" 
+                    };
+                } else if (percent >= 0.5) {
+                    return { 
+                        title: "Coi Chừng Tắc Ruột!", 
+                        text: "Giải phẫu ruột non khá rắc rối với các đoạn mạc treo và tá tràng. Hãy xem lại bài một chút nhé!", 
+                        icon: "fa-book-medical", 
+                        color: "text-amber-500 bg-amber-50 border-amber-200" 
+                    };
+                } else {
+                    return { 
+                        title: "Cần Hỗ Trợ Tiêu Hóa!", 
+                        text: "Đừng nản chí! Hãy đọc kỹ lại phần giải thích phía dưới để nạp thêm kiến thức và làm lại một lần nữa. Mọi thứ sẽ 'thông suốt' thôi!", 
+                        icon: "fa-notes-medical", 
+                        color: "text-red-500 bg-red-50 border-red-200" 
+                    };
+                }
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-violet-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner">
+                                    <i className="fa-solid fa-infinity text-5xl text-white"></i>
+                                </div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Giải Phẫu Ruột Non</h1>
+                                <p className="text-violet-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-indigo-100 p-3 rounded-xl text-indigo-600">
+                                            <i className="fa-solid fa-list-check text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Tổng câu hỏi</p>
+                                            <p className="text-2xl font-black text-slate-800">{questions.length}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-100 shadow-sm">
+                                        <div className="bg-amber-100 p-3 rounded-xl text-amber-600">
+                                            <i className="fa-regular fa-clock text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs text-slate-400 font-bold uppercase">Thời gian</p>
+                                            <p className="text-2xl font-black text-slate-800">90 Phút</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-violet-50 rounded-2xl p-6 mb-10 border border-violet-100 flex items-start gap-4 text-violet-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-violet-700">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-violet-700">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-violet-700">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onClick={startQuiz}
+                                    className="w-full bg-violet-600 hover:bg-violet-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-violet-600/40 flex items-center justify-center gap-3 uppercase tracking-wide"
+                                >
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`
+                        fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300
+                        ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none
+                    `}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg">
+                                <i className="fa-solid fa-book-open text-xl text-violet-600"></i> Danh sách câu hỏi
+                            </h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}>
+                                <i className="fa-solid fa-xmark text-xl w-6 h-6 flex items-center justify-center"></i>
+                            </button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                const isAns = !!answers[i];
+                                if (isAns) {
+                                    style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                }
+                                if (currentIndex === i && appState !== 'review') style += " ring-2 ring-violet-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-amber-400 !bg-amber-50";
+
+                                return (
+                                    <button 
+                                        key={i}
+                                        onClick={() => { 
+                                            if (appState === 'review') {
+                                                document.getElementById(`review-q-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                            } else {
+                                                setCurrentIndex(i); 
+                                            }
+                                            if(window.innerWidth < 768) setShowMatrix(false); 
+                                        }}
+                                        className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}
+                                    >
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-amber-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors">
+                                    <i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài
+                                </button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-slate-800 transition-colors">
+                                    <i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm
+                                </button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-violet-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-violet-700 transition-colors">
+                                    <i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-violet-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-violet-200">
+                                    <i className="fa-solid fa-infinity text-2xl"></i>
+                                </div>
+                                <div className="hidden sm:block">
+                                    <h1 className="text-sm font-black text-slate-800 uppercase tracking-tight line-clamp-1">Giải Phẫu Ruột Non</h1>
+                                    <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Tài liệu được biên soạn bởi TeamDrCat</p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i>
+                                            {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-violet-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && (
+                                    <div className="px-5 py-2.5 rounded-2xl font-bold bg-amber-100 text-amber-700 flex items-center gap-2">
+                                        <i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span>
+                                    </div>
+                                )}
+                                <button className="md:hidden bg-violet-50 text-violet-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}>
+                                    <i className="fa-solid fa-bars text-lg"></i> <span className="text-sm">Câu hỏi</span>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-violet-50 text-violet-600 rounded-full flex items-center justify-center mx-auto mb-8">
+                                            <i className="fa-solid fa-pause text-5xl"></i>
+                                        </div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <p className="text-slate-500 mb-10 text-lg">Hệ thống đã dừng thời gian để bạn nghỉ ngơi.</p>
+                                        <button onClick={togglePause} className="bg-violet-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-violet-200 hover:bg-violet-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50">
+                                                <i className="fa-solid fa-shield-halved text-4xl"></i>
+                                            </div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            
+                                            {msg && (
+                                                <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}>
+                                                    <i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i>
+                                                    <h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3>
+                                                    <p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p>
+                                                </div>
+                                            )}
+
+                                            <div className="flex flex-col items-center gap-1 mb-8">
+                                                <div className="flex items-baseline gap-2">
+                                                    <span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span>
+                                                    <span className="text-2xl font-bold text-slate-300">/ {questions.length}</span>
+                                                </div>
+                                                <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p>
+                                            </div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                                                    <p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p>
+                                                    <p className="text-xl font-black text-emerald-700">{calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100">
+                                                    <p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p>
+                                                    <p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p>
+                                                </div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                                    <p className="text-[10px] font-black text-slate-400 uppercase mb-1">Bỏ qua</p>
+                                                    <p className="text-xl font-black text-slate-500">{questions.length - Object.keys(answers).length}</p>
+                                                </div>
+                                                <div className="bg-amber-50 p-3 rounded-xl border border-amber-100">
+                                                    <p className="text-[10px] font-black text-amber-600 uppercase mb-1">Cờ</p>
+                                                    <p className="text-xl font-black text-amber-700">{flagged.size}</p>
+                                                </div>
+                                            </div>
+
+                                            <div className="mt-8 p-5 bg-violet-50 rounded-xl border border-violet-100 flex flex-col md:flex-row items-center justify-center gap-4">
+                                                <i className="fa-solid fa-circle-info text-3xl text-violet-500 shrink-0"></i>
+                                                <p className="text-violet-900 font-medium text-sm md:text-base text-left">
+                                                    Bạn có thể tra cứu giải thích đáp án chi tiết ở bản <strong className="text-violet-700 uppercase tracking-wide">PDF</strong> do <strong className="text-slate-900 uppercase tracking-wide">TEAMDRCAT</strong> biên soạn.
+                                                </p>
+                                            </div>
+
+                                            <button 
+                                                onClick={restartQuiz}
+                                                className="w-full mt-6 bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide"
+                                            >
+                                                <i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test
+                                            </button>
+                                            
+                                            <button 
+                                                onClick={() => { setAppState('review'); setCurrentIndex(0); }}
+                                                className="w-full mt-3 bg-amber-100 hover:bg-amber-200 text-amber-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"
+                                            >
+                                                <i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                ) : appState === 'review' ? (
+                                    <div className="space-y-6 animate-in fade-in duration-300">
+                                        <div className="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex items-center justify-between shadow-sm sticky top-0 z-20">
+                                            <h2 className="text-lg font-black text-amber-800 uppercase tracking-tight"><i className="fa-solid fa-list-check mr-2"></i> Danh sách tất cả câu hỏi</h2>
+                                        </div>
+                                        {questions.map((q, index) => {
+                                            const isSelected = !!answers[index];
+                                            const isCorrect = answers[index] === q.answer;
+                                            
+                                            return (
+                                                <div key={index} id={`review-q-${index}`} className={`bg-white rounded-[1.5rem] shadow-sm border-2 p-6 md:p-8 relative overflow-hidden ${isSelected ? (isCorrect ? 'border-emerald-200' : 'border-red-200') : 'border-slate-200'}`}>
+                                                    <div className="flex justify-between items-center mb-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest text-white shadow-sm ${isSelected ? (isCorrect ? 'bg-emerald-500' : 'bg-red-500') : 'bg-slate-400'}`}>
+                                                                Câu {q.id}
+                                                            </span>
+                                                            {isSelected ? (
+                                                                isCorrect ? <span className="text-emerald-600 font-bold text-sm"><i className="fa-solid fa-check mr-1"></i>Đúng</span>
+                                                                : <span className="text-red-600 font-bold text-sm"><i className="fa-solid fa-xmark mr-1"></i>Sai</span>
+                                                            ) : <span className="text-slate-500 font-bold text-sm"><i className="fa-solid fa-minus mr-1"></i>Chưa trả lời</span>}
+                                                        </div>
+                                                    </div>
+                                                    <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{q.question}</h3>
+                                                    <div className="grid gap-3">
+                                                        {['A', 'B', 'C', 'D'].map(key => {
+                                                            const label = q.options[key];
+                                                            if (!label) return null;
+
+                                                            const isUserChoice = answers[index] === key;
+                                                            const isCorrectOption = q.answer === key;
+
+                                                            let stateStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-70 grayscale";
+                                                            if (isCorrectOption) {
+                                                                stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500";
+                                                            } else if (isUserChoice) {
+                                                                stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            }
+
+                                                            return (
+                                                                <div key={key} className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 relative ${stateStyle}`}>
+                                                                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 ${isCorrectOption ? 'bg-emerald-500 text-white border-emerald-500' : isUserChoice ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-2 border-slate-200'}`}>
+                                                                        {key}
+                                                                    </span>
+                                                                    <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                    {isCorrectOption && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                    {isUserChoice && !isCorrectOption && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                            <div className="flex justify-between items-center mb-6">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="bg-violet-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                    <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                </div>
+                                                <div className="flex items-center gap-2">
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${flagged.has(currentIndex) ? 'bg-amber-50 border-amber-400 text-amber-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600 hover:border-slate-300'}`}>
+                                                        <i className={"fa-solid fa-flag text-sm " + (flagged.has(currentIndex) ? 'text-amber-600' : '')}></i>
+                                                        <span className="hidden sm:inline">{flagged.has(currentIndex) ? 'Đã đánh dấu' : 'Đánh dấu'}</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+
+                                            <div className="grid gap-3">
+                                                {['A', 'B', 'C', 'D'].map(key => {
+                                                    const label = currentQ?.options[key];
+                                                    if (!label) return null;
+
+                                                    const isSelected = answers[currentIndex] === key;
+                                                    const isCorrect = currentQ.answer === key;
+                                                    const showAnswerState = hasAnsweredCurrent;
+
+                                                    let stateStyle = "border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50/50";
+                                                    if (showAnswerState) {
+                                                        if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                        else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                        else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                    }
+
+                                                    return (
+                                                        <button 
+                                                            key={key}
+                                                            onClick={() => handleSelectAnswer(key)}
+                                                            disabled={showAnswerState}
+                                                            className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}
+                                                        >
+                                                            <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${
+                                                                showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') :
+                                                                'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-violet-600 group-hover:text-white group-hover:border-violet-600'
+                                                            }`}>
+                                                                {key}
+                                                            </span>
+                                                            <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                            
+                                                            {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.max(0, p - 1))}
+                                                disabled={currentIndex === 0}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span>
+                                            </button>
+                                            <button 
+                                                onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))}
+                                                disabled={currentIndex === questions.length - 1}
+                                                className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"
+                                            >
+                                                <span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
